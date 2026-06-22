@@ -11,6 +11,10 @@ const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full'
   },
+  {
+    path: 'child-detail/:id',
+    loadChildren: () => import('./child-detail/child-detail.module').then( m => m.ChildDetailPageModule)
+  }
 ];
 
 @NgModule({

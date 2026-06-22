@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title *ngIf="child">{{ child.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="child">
+  
+  <div class="ion-text-center" style="margin-bottom: 30px; margin-top: 20px;">
+    <ion-avatar style="width: 110px; height: 110px; margin: 0 auto; border: 4px solid var(--ion-color-primary);">
+      <img [src]="child.photoUrl" />
+    </ion-avatar>
+    <h2 style="color: var(--ion-color-dark); font-weight: bold; margin-top: 15px; margin-bottom: 5px;">{{ child.name }}</h2>
+    <p style="color: #666; margin-top: 0;">Idade: {{ child.age }}</p>
+  </div>
+
+  <h3 style="color: var(--ion-color-dark); font-weight: bold; margin-left: 5px; margin-bottom: 15px;">Histórico de Vacinas</h3>
+
+  <ion-list lines="none">
+    <ion-item *ngFor="let vaccine of child.vaccines" 
+              style="margin-bottom: 10px; --border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+      <ion-label>
+        <h4 style="font-weight: bold; color: var(--ion-color-dark); font-size: 1.05rem;">{{ vaccine.name }}</h4>
+        <p style="font-size: 0.85rem; color: #777;">Data limite: {{ vaccine.dueDate }}</p>
+      </ion-label>
+      <ion-badge slot="end" [color]="getBadgeColor(vaccine.status)" style="padding: 8px 12px; font-size: 0.85rem; border-radius: 8px; font-weight: bold;">
+        {{ getStatusText(vaccine.status) }}
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
